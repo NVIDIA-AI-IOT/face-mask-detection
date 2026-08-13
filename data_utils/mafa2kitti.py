@@ -84,11 +84,11 @@ class mafa2kitti():
                     bboxes.append(bbox)
                     categories.append(category_name)
                     _count_mask+=1
-                elif (_face_type==2) and _count_mask < self.count_mask:
+                elif (_face_type==2) and _count_no_mask < self.count_no_mask:
                     category_name = 'No-Mask'
                     bboxes.append(bbox)
                     categories.append(category_name)
-                    _count_no_mask+1
+                    _count_no_mask += 1
             if bboxes:
                 if not self.check_image_dims(image_name=test_image_name):
                     self.make_labels(image_name=test_image_name, category_names=categories, bboxes=bboxes)
