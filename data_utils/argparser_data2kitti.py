@@ -19,7 +19,7 @@ class argparser_data2kitti():
                                  help='TLT input dimensions', type=int)
         self.parser.add_argument('--label_filename', dest='label_filename', default='000_1OC3DT',
                                  help='File name for label checking', type=str)
-        data_group = self.parser.add_mutually_exclusive_group()
+        data_group = self.parser.add_mutually_exclusive_group(required=True)
         data_group.add_argument('--train', dest='train', help='Convert Training dataset to KITTI', action='store_true')
         data_group.add_argument('--val', dest='val', help='Convert validation dataset to KITTI', action='store_true')
         data_group.add_argument('--check_labels', dest='check_labels', help='Check if Converted dataset is right', action='store_true')
